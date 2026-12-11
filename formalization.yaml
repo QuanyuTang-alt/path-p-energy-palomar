@@ -1,0 +1,43 @@
+version: "v0.4"
+project:
+  name: "Path-Minimality of p-Energy for Connected Graphs"
+  description: "Lean 4 formalization of Theorem 1.3, including the strict equality characterization."
+  authors: ["Yinchen Liu", "Quanyu Tang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Quanyu Tang"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C35", "15A18"]
+sources:
+  - title: "Path-Minimality of p-Energy for Connected Graphs"
+    authors: ["Yinchen Liu", "Quanyu Tang"]
+    id: "arXiv:2605.22730v3"
+    type: "article"
+    location: "https://arxiv.org/html/2605.22730v3#S1.Thmtheorem3"
+    relationship: "formalizes"
+    note: "Theorem 1.3; no change to the mathematical hypotheses or conclusion."
+status:
+  scope: "All real p at least two, including both directions of the equality criterion for p strictly greater than two. The repository proves Theorem 1.3, not all auxiliary results in the manuscript. The standalone Challenge's one deliberate hole is excluded from these counts."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "Doubao Work"
+      tool_setup: "Used the original informal proof, Lean 4, Lake, mathlib, and local command-line verification."
+  notes: "Doubao Work generated and refined the formal proof from the paper's informal proof."
+fidelity:
+  divergences: "No statement divergence is known. The tree-shift proof uses a fixed positive semidefinite matrix family and spectral differentiation without differentiating individual eigenvalues. The full sharp path splice theorem and Appendix A are not used or claimed; direct estimates suffice for the deletion steps."
+review:
+  status: "self-assessed"
+  notes: "Statement checked against the pinned paper, and proof and axiom dependencies checked mechanically. No independent human review is claimed."
+alignment:
+  namespace: "PathEnergy"
+  statements:
+    - source: "arXiv:2605.22730v3, Theorem 1.3"
+      lean: "PathEnergy.theorem_1_3"
+      module: "Solution"
+      status: "proved"
+      note: "The substantive proof is PathEnergy.path_minimality in PathEnergy.MainTheorem."
+acknowledgements: "Lean and mathlib contributors."
